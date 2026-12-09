@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprechernotizen · Beat It (Druckfassung)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 190mm; font: 11.5pt/1.42 "Segoe UI", system-ui, -apple-system, sans-serif; color: #111; background: #fff; padding: 12px; }
+  h1 { font-size: 20pt; margin: 0 0 2mm; } .sub { color: #555; margin-bottom: 6mm; }
+  h2 { font-size: 15pt; margin: 8mm 0 2mm; padding: 2mm 3mm; background: #111; color: #fff; break-after: avoid; }
+  .room-meta { color: #555; font-size: 10pt; margin: 0 0 3mm; }
+  .stp { border-left: 3px solid #bbb; padding: 1mm 0 1mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .stp.play { border-left-color: #d79a00; }
+  .id { font-weight: 700; } .lbl { font-weight: 600; }
+  .note { white-space: pre-line; margin-top: 1mm; }
+  .k { font-weight: 700; }
+  .tm { display: inline-block; margin-top: 1.5mm; padding: .5mm 2mm; background: #ffe6a0; border-radius: 1mm; font-size: 10pt; }
+  .task { margin-top: 1.5mm; font-size: 10.5pt; color: #333; } .task b { color: #000; }
+  mark { background: #ffe6a0; padding: 0 1mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; margin-top: 3mm; } td, th { border: 1px solid #bbb; padding: 1mm 2mm; text-align: left; vertical-align: top; }
+  .noprint { margin: 0 0 6mm; } .noprint button { font: inherit; padding: 6px 14px; }
+  @media print { .noprint { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="noprint"><button onclick="print()">Drucken / als PDF speichern</button> · <a href="presenter.html">zur Referentenansicht</a></div>
+<h1>„Beat It“ – Sprechernotizen</h1>
+<div class="sub" id="sub"></div>
+<div id="out"></div>
+<script src="js/content.js"></script>
+<script>
+/* Druckfassung aller Sprechernotizen (A4). Liest dieselben Daten wie die Präsentation (js/content.js). */
+(function () {
+  const C = window.BEATIT, esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const txt = s => esc(s).replace(/\[([^\]]+)\]/g, "<mark>[$1]</mark>")
+    .replace(/^(ANSAGE|ERWARTET|AUFLÖSUNG|HIT-FAKTOR|BEGRIFF|EIGENE THESE|ANTWORT IN 3 SÄTZEN|SATZ \d|➜ ÜBERLEITUNG)/gm, '<span class="k">$1</span>');
+  const mm = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const total = C.rooms.reduce((a, r) => a + (r.budget || 0), 0);
+  document.getElementById("sub").textContent = `${C.rooms.length} Räume · ${C.rooms.reduce((a, r) => a + r.steps.length, 0)} Schritte · Zeitbudget ${mm(total)} min`;
+  const media = id => { const M = C.media[id], Y = M.yt; return `<span class="tm">▶ ${esc(id)} · lokal ${esc(M.src.replace("../", ""))}${Y ? ` · YouTube ${esc(Y.id)} ${mm(Y.start)}–${mm(Y.end)}${Y.unconfirmed ? " (unbestätigt)" : ""}` : ""}</span>`; };
+  let h = "";
+  C.rooms.forEach((r, i) => {
+    h += `<h2>${i} · ${esc(r.title)}</h2><div class="room-meta">${esc(r.place || "")} · Budget ${mm(r.budget || 0)} min</div>`;
+    r.steps.forEach((s, j) => {
+      const tasks = r.blocks.filter(b => b.type === "task" && b.at === j).map(b => `<div class="task"><b>AUFTRAG auf dem Bild:</b> ${txt(b.text)}</div>`).join("");
+      h += `<div class="stp ${s.play ? "play" : ""}"><span class="id">${esc(s.id)}</span> · <span class="lbl">${esc(s.label || "")}</span>${s.optional ? " (optional)" : ""}
+        <div class="note">${txt(s.note || "")}</div>${tasks}${s.play ? media(s.play) : ""}</div>`;
+    });
+  });
+  h += `<h2>Medien und Zeitmarken</h2><table><tr><th>ID</th><th>Datei (lokal)</th><th>YouTube</th><th>Quelle</th></tr>` +
+    Object.entries(C.media).filter(([, M]) => M.kind !== "image" || true).map(([id, M]) => `<tr><td>${esc(id)}</td><td>${esc(M.src.replace("../", ""))}</td><td>${M.yt ? `${esc(M.yt.id)} ${mm(M.yt.start)}–${mm(M.yt.end)}${M.yt.unconfirmed ? " (unbestätigt)" : ""}` : "–"}</td><td>${txt(M.credit || "")}</td></tr>`).join("") + `</table>`;
+  document.getElementById("out").innerHTML = h;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- iPad/iPhone: vom Home-Bildschirm ohne Adressleiste starten -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Beat It">
+<meta name="theme-color" content="#050608">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<title>Beat It · Hitanalyse</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/film.css">
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <div id="film" class="layer"></div>
+  <div id="shade" class="layer"></div>
+  <div id="fade" class="layer" aria-hidden="true"></div>
+  <div id="hud" class="layer">
+    <div id="stations" aria-label="Stationen"></div>
+    <div id="collected" aria-label="Gesammelte Hit-Faktoren"></div>
+    <div id="timer" hidden>00:00</div>
+    <div id="draft" hidden>Entwurf · Platzhaltertexte</div>
+    <div id="toast" hidden></div>
+    <nav id="pdfs" hidden aria-label="PDF-Fassungen"><a href="pdf/Beat-It_Folien.pdf" target="_blank" rel="noopener" title="Alle Folien als PDF (mit YouTube-Links zu den Ausschnitten)">&#9636; Folien-PDF</a><a href="pdf/Beat-It_Sprechernotizen.pdf" target="_blank" rel="noopener" title="Sprechernotizen als PDF (A4)">&#9636; Notizen-PDF</a></nav>
+  </div>
+  <div id="mapOverlay" class="layer" hidden></div>
+  <div id="black" class="layer" hidden></div>
+  <canvas id="rain" width="960" height="540" aria-hidden="true"></canvas>
+</div>
+<audio id="atmo" loop preload="auto"></audio>
+<script src="js/content.js"></script>
+<script src="js/surfaces.js"></script>
+<script src="js/rain.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/film.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>

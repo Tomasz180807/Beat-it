@@ -1,0 +1,2 @@
+Eigene Mediendateien (Standbilder, Hörbeispiele, Clips) hier ablegen – Namen siehe docs/platzhalter.md.
+Achtung: Alles in diesem Ordner wird beim Online-Stellen öffentlich (Urheberrecht beachten, siehe docs/online-stellen.md).

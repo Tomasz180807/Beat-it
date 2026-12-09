@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Referentenansicht · Beat It</title>
+<style>
+  :root { --night:#0B0D12; --asphalt:#1A2230; --red:#FF2E4D; --cyan:#2EE6D6; --ink:#F3EDE2; --lamp:#FFC857; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 22px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+  header { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; padding: 12px 24px; background: var(--asphalt); }
+  header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+  header .step { color: var(--cyan); }
+  .mode { font-size: 16px; padding: 2px 10px; border-radius: 12px; background: #263247; }
+  .mode.on { background: var(--cyan); color: var(--night); }
+  .clock { margin-left: auto; font: 600 40px/1 Consolas, ui-monospace, monospace; color: var(--lamp); }
+  .clock small { font-size: 18px; color: var(--ink); opacity: .7; margin-left: 10px; }
+  .clock.over { color: var(--red); }
+  main { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; padding: 18px 24px; min-height: 0; }
+  section { background: #121722; border-radius: 8px; padding: 18px 22px; overflow: auto; -webkit-overflow-scrolling: touch; }
+  h2 { margin: 0 0 10px; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(243,237,226,.6); }
+  .note { white-space: pre-line; font-size: 32px; line-height: 1.35; }
+  .note .k { color: var(--lamp); font-weight: 700; }          /* ANSAGE / ERWARTET / AUFLÖSUNG … */
+  .note .play, .tm { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 4px; background: var(--lamp); color: var(--night); font-size: 22px; }
+  .next { white-space: pre-line; font-size: 22px; opacity: .85; }
+  .shown { margin-top: 16px; font-size: 20px; opacity: .85; } .shown li { margin: 4px 0; }
+  .warn { color: var(--lamp); }
+  mark { background: rgba(255,200,87,.2); color: var(--lamp); outline: 2px dashed var(--lamp); padding: 0 4px; }
+  .lbl { font-size: 24px; color: var(--cyan); margin-bottom: 8px; }
+  .hints { margin-top: 14px; font-size: 18px; color: #c9b27a; border-top: 1px solid rgba(243,237,226,.15); padding-top: 8px; }
+  .players { margin-top: 12px; font-size: 19px; } .players div { margin: 6px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .players .st { padding: 1px 10px; border-radius: 4px; background: #263247; } .players .st.ok { background: #1f5c3a; } .players .st.run { background: var(--cyan); color: var(--night); } .players .st.err { background: var(--red); color: var(--night); }
+  .players .unc { color: var(--lamp); font-weight: 600; }
+  .issues { color: var(--red); font-size: 18px; margin-top: 8px; }
+  .facs { list-style: none; padding: 0; margin: 0; font-size: 20px; } .facs li { opacity: .4; margin: 3px 0; } .facs li.lit { opacity: 1; color: var(--red); } .facs li::before { content: "○ "; } .facs li.lit::before { content: "● "; }
+  .ablauf { list-style: none; padding: 0; margin: 0; font-size: 18px; }
+  .ablauf .rm { margin-top: 10px; color: var(--cyan); font-weight: 600; }
+  .ablauf button.s { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 8px 10px; min-height: 44px; border-radius: 6px; font-size: 18px; cursor: pointer; }
+  .ablauf button.s.cur { background: var(--lamp); color: var(--night); }
+  .ablauf button.s .p { color: var(--lamp); } .ablauf button.s.cur .p { color: var(--night); }
+  footer { display: flex; gap: 10px; padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); background: var(--asphalt); flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-size: 20px; background: #263247; color: var(--ink); border: 1px solid rgba(243,237,226,.2); border-radius: 8px; padding: 10px 16px; min-height: 48px; cursor: pointer; touch-action: manipulation; }
+  button.big { background: var(--red); color: var(--night); font-weight: 700; min-width: 150px; }
+  .jump { display: flex; gap: 6px; } .jump input { font: inherit; font-size: 20px; width: 90px; padding: 8px; border-radius: 8px; border: 1px solid rgba(243,237,226,.3); background: #0d1119; color: var(--ink); }
+  .status { margin-left: auto; font-size: 16px; opacity: .75; }
+  .rooms { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rooms button { padding: 8px 12px; min-width: 48px; } .rooms button.cur { background: var(--cyan); color: var(--night); }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } .note { font-size: 26px; } body { height: auto; min-height: 100vh; } }
+</style>
+</head>
+<body>
+<header><h1 id="room">…</h1><span class="step" id="step"></span><span class="mode" id="mode">allein</span><div class="clock" id="clock">00:00<small id="budget"></small></div></header>
+<main>
+  <section><h2>Sprechernotiz · jetzt</h2><div class="note" id="note"></div><div id="tms"></div><ul class="shown" id="shown"></ul><div class="hints" id="hints"></div><div class="players" id="players"></div></section>
+  <section><h2>Nächster Schritt</h2><div class="next" id="next"></div>
+    <h2 style="margin-top:22px">Hit-Faktoren</h2><ul class="facs" id="facs"></ul>
+    <h2 style="margin-top:22px">Ablauf (antippen = springen)</h2><div class="ablauf" id="ablauf"></div></section>
+</main>
+<footer>
+  <button id="bPrev">◀ Zurück</button><button class="big" id="bNext">Weiter ▶</button>
+  <form class="jump" id="jump"><input id="jumpIn" placeholder="z. B. 3.7" inputmode="decimal" aria-label="Schritt"><button>Los</button></form>
+  <button id="bReplay">Beispiel neu</button><button id="bBlack">Schwarz</button><button id="bReset">Timer neu</button>
+  <div class="rooms" id="rooms"></div>
+  <a href="presenter-print.html" target="_blank" style="color:var(--cyan);font-size:18px">Druckfassung</a>
+  <div class="status" id="status"></div>
+</footer>
+<script src="js/content.js"></script>
+<script>
+/* Referentenansicht: läuft ALLEIN (eigene Navigation, z. B. auf dem Handy/zweiten Gerät) oder GEKOPPELT mit der Präsentation
+   im selben Browser (BroadcastChannel / postMessage). Gekoppelt folgt sie der Präsentation und steuert sie. */
+(function () {
+  const C = window.BEATIT, $ = id => document.getElementById(id);
+  const local = { r: 0, s: 0, extras: false, collected: [], t0: null };
+  let st = Object.assign({}, local), linked = false, lastRecv = 0, bc = null, seen = new Set(), roomStart = { r: 0, t: Date.now() };
+  try { bc = new BroadcastChannel("beatit"); bc.onmessage = e => recv(e.data); } catch (e) {}
+  addEventListener("message", e => recv(e.data));
+  function send(cmd, extra) {
+    const m = Object.assign({ type: "cmd", cmd, id: Math.random().toString(36).slice(2) }, extra);
+    try { bc && bc.postMessage(m); } catch (e) {}
+    try { window.opener && window.opener.postMessage(m, "*"); } catch (e) {}
+  }
+  function recv(m) {
+    if (!m || typeof m !== "object" || !m.id || seen.has(m.id) || m.type !== "state") return; seen.add(m.id);
+    if (st.r !== m.r) roomStart = { r: m.r, t: Date.now() };
+    st = m; linked = true; lastRecv = Date.now(); render();
+  }
+  const flagOn = x => !x.flag || !C.tasks || !C.tasks[x.flag] || C.tasks[x.flag].enabled !== false;
+  const usable = (r, s) => { const x = C.rooms[r] && C.rooms[r].steps[s]; return x && (!x.optional || st.extras) && flagOn(x); };
+  // Gekoppelt: Befehl senden; kommt binnen 1,5 s keine Antwort, ist die Präsentation weg → allein weiter
+  function act(cmd, extra, alone) {
+    if (linked) { const t = Date.now(); send(cmd, extra); setTimeout(() => { if (lastRecv < t) { linked = false; st.t0 = st.t0 || Date.now(); alone(); render(); } }, 1500); }
+    else { if (!st.t0) st.t0 = Date.now(); alone(); render(); }
+  }
+  const setPos = (r, s) => { if (r !== st.r) roomStart = { r, t: Date.now() }; st.r = r; st.s = s; };
+  function step(d) {
+    let r = st.r, s = st.s + d;
+    for (;;) {
+      if (s < 0) { if (r === 0) return; r--; s = C.rooms[r].steps.length - 1; }
+      else if (s >= C.rooms[r].steps.length) { if (r === C.rooms.length - 1) return; r++; s = 0; }
+      if (usable(r, s)) break; s += d;
+    }
+    setPos(r, s);
+    C.rooms[r].blocks.filter(b => b.type === "factor" && b.at <= s).forEach(b => { if (d > 0 && !st.collected.includes(b.name)) st.collected = [...st.collected, b.name]; });
+  }
+  const nextS = () => act("next", null, () => step(1)), prevS = () => act("prev", null, () => step(-1));
+  const go = (r, s) => act("goto", { r, s }, () => setPos(r, s));
+  function jumpTo(id) {
+    for (let r = 0; r < C.rooms.length; r++) { const s = C.rooms[r].steps.findIndex(x => x.id.split("/").includes(id.trim())); /* „7.5/7.6“ = zusammengelegter Schritt */ if (s >= 0) return go(r, s); }
+    if (/^\d+$/.test(id.trim()) && C.rooms[+id]) return go(+id, 0);
+    alert("Schritt „" + id + "“ gibt es nicht");
+  }
+
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const txt = s => esc(s).replace(/\[([^\]]+)\]/g, "<mark>[$1]</mark>")
+    .replace(/^(ANSAGE|ERWARTET|AUFLÖSUNG|HIT-FAKTOR|BEGRIFF|EIGENE THESE|ANTWORT IN 3 SÄTZEN|SATZ \d|➜ ÜBERLEITUNG)/gm, '<span class="k">$1</span>');
+  const head = x => `<div class="lbl">${esc((x.id || "") + " · " + (x.label || ""))}${x.optional ? " (optional, Taste X)" : ""}</div>`;
+  const mm = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  // Hör-/Video-Zeitmarken eines Mediums: Album- bzw. Videozeit, YouTube-ID, lokale Datei
+  function times(id) {
+    const M = C.media[id]; if (!M) return "";
+    const Y = M.yt, file = M.src.replace("../", "");
+    return `<span class="tm">▶ ${esc(id)} · ${Y ? `YouTube ${esc(Y.id)} ${mm(Y.start)}–${mm(Y.end)}` : ""}${Y && Y.unconfirmed ? " ⚠ unbestätigt" : ""} · lokal ${esc(file)}</span>`;
+  }
+  function blocksAt(room, s) {
+    const out = [];
+    room.blocks.forEach(b => {
+      if (b.at === s) out.push(b.type === "task" ? "AUFTRAG: " + b.text : b.type === "factor" ? "Hit-Faktor: " + b.name : b.type === "media" ? "Medium: " + C.media[b.media].src.replace("../", "") : b.type);
+      (b.items || b.events || []).forEach(it => { if (it.at === s) out.push((b.noteOnly ? "SAGEN (nicht im Bild): " : "") + it.text); });
+    });
+    return [...new Set(out)];
+  }
+  function render() {
+    const room = C.rooms[st.r], stp = room.steps[st.s];
+    $("room").textContent = st.r + " · " + room.title + " · " + room.place;
+    $("step").textContent = "Schritt " + stp.id + " (" + (st.s + 1) + "/" + room.steps.length + ")";
+    $("mode").textContent = linked ? "gekoppelt mit Präsentation" : "allein (ohne Präsentation)"; $("mode").classList.toggle("on", linked);
+    $("note").innerHTML = head(stp) + txt(stp.note);
+    $("tms").innerHTML = stp.play ? times(stp.play) + ' <span class="warn">Auftrag vorher angesagt?</span>' : "";
+    $("shown").innerHTML = blocksAt(room, st.s).map(t => `<li>${txt(t)}</li>`).join("");
+    let nr = st.r, ns = st.s + 1;
+    while (ns < room.steps.length && !usable(nr, ns)) ns++;
+    if (ns >= room.steps.length) { nr++; ns = 0; }
+    $("next").innerHTML = nr >= C.rooms.length ? "Ende" :
+      (nr !== st.r ? `<b class="warn">Raumwechsel → ${nr} · ${esc(C.rooms[nr].title)}</b>\n` : "") + head(C.rooms[nr].steps[ns]) + txt(C.rooms[nr].steps[ns].note);
+    $("facs").innerHTML = C.factors.map(f => `<li class="${(st.collected || []).includes(f) ? "lit" : ""}">${esc(f)}</li>`).join("");
+    $("rooms").innerHTML = C.rooms.map((r, i) => `<button class="${i === st.r ? "cur" : ""}" data-i="${i}" title="${esc(r.title)}">${i}</button>`).join("");
+    $("ablauf").innerHTML = C.rooms.map((r, i) => `<div class="rm">${i} · ${esc(r.title)}</div>` + r.steps.map((x, j) =>
+      `<button class="s ${i === st.r && j === st.s ? "cur" : ""}" data-r="${i}" data-s="${j}">${esc(x.id)} ${esc(x.label || "")}${x.play ? ` <span class="p">▶ ${esc(x.play)}</span>` : ""}${x.optional ? " (optional)" : ""}</button>`).join("")).join("");
+    const cur = $("ablauf").querySelector(".cur"); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
+    const ph = new Set(), files = new Set();
+    room.blocks.forEach(b => {
+      [b.text, b.title, ...(b.items || []).map(i => i.text), b.media && C.media[b.media].credit].forEach(t => (String(t || "").match(/\[[^\]]+\]/g) || []).forEach(x => ph.add(x)));
+      if (b.media) { const f = C.media[b.media].src.replace("../", ""); if ((st.missing || []).includes(f)) files.add(f); }
+    });
+    $("hints").innerHTML = (ph.size ? `Im Bild ausgeblendet: ${[...ph].map(txt).join(" · ")}<br>` : "") + (files.size ? `Datei fehlt: ${[...files].map(esc).join(" · ")}` : "");
+    $("players").innerHTML = linked ? (st.players || []).map(p => {
+      const cls = /Fehler/.test(p.status) ? "err" : p.status === "läuft" ? "run" : /bereit/.test(p.status) ? "ok" : "";
+      const src = p.mode === "yt" ? `YouTube ${esc(p.yt.id)} · ${mm(p.yt.start)}–${mm(p.yt.end)} (${p.yt.start}–${p.yt.end} s)` : `lokal ${esc(p.src)}`;
+      const url = p.yt ? `https://www.youtube.com/watch?v=${encodeURIComponent(p.yt.id)}&t=${p.yt.start}s` : "";
+      return `<div><b>${esc(p.id)}</b> ${src} <span class="st ${cls}">${esc(p.status || "")}${p.why ? " · " + esc(p.why) : ""}</span>${p.yt && p.yt.unconfirmed ? ' <span class="unc">⚠ Stelle unbestätigt</span>' : ""}${p.mode === "yt" ? ` <button data-url="${url}">Im Browser öffnen</button>` : ""}</div>`;
+    }).join("") + ((st.issues || []).length ? `<div class="issues">Übergänge: ${st.issues.map(esc).join(" · ")}</div>` : "") : "";
+    $("status").innerHTML = linked ? `Regen: ${["aus", "leicht", "voll"][st.rain] || "–"} · Ton: ${st.muted ? "stumm" : "an"} · Zusatzschritte: ${st.extras ? "an" : "aus"}${st.black ? " · <b class='warn'>SCHWARZ</b>" : ""}` : "Präsentation nicht verbunden – Navigation nur hier";
+  }
+  $("players").addEventListener("click", e => { const b = e.target.closest("button[data-url]"); if (b) window.open(b.dataset.url, "_blank", "noopener"); });
+  $("rooms").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i, 0); });
+  $("ablauf").addEventListener("click", e => { const b = e.target.closest("button.s"); if (b) go(+b.dataset.r, +b.dataset.s); });
+  $("jump").addEventListener("submit", e => { e.preventDefault(); jumpTo($("jumpIn").value); $("jumpIn").blur(); });
+  $("bPrev").onclick = prevS; $("bNext").onclick = nextS;
+  $("bReplay").onclick = () => send("replay"); $("bBlack").onclick = () => send("black");
+  $("bReset").onclick = () => { st.t0 = Date.now(); roomStart = { r: st.r, t: Date.now() }; send("resetTimer"); };
+  let lastKey = 0;
+  addEventListener("keydown", e => {
+    if (e.repeat || e.target.tagName === "INPUT") return; // gehaltene Taste = ein Schritt
+    const now = Date.now(); if (now - lastKey < 400) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); lastKey = now; nextS(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); lastKey = now; prevS(); }
+    else if (e.key.toLowerCase() === "b") send("black");
+  });
+  const f = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  setInterval(() => {
+    const e = st.t0 ? (Date.now() - st.t0) / 1000 : 0, inRoom = (Date.now() - roomStart.t) / 1000, b = C.rooms[st.r].budget;
+    $("clock").firstChild.textContent = f(e);
+    $("budget").textContent = ` gesamt · Raum ${f(inRoom)} / ${f(b)}`;
+    $("clock").classList.toggle("over", inRoom > b);
+  }, 500);
+  // Startposition aus der Adresse (#raum-schritt), dann nach der Präsentation fragen
+  const h = /^#(\d+)-(\d+)$/.exec(location.hash); if (h && C.rooms[+h[1]]) setPos(+h[1], Math.min(+h[2], C.rooms[+h[1]].steps.length - 1));
+  render(); send("hello"); setTimeout(() => !linked && send("hello"), 1000);
+  window.Presenter = { get state() { return st; }, get linked() { return linked; }, next: nextS, prev: prevS, jumpTo }; // für Tests
+})();
+</script>
+</body>
+</html>
