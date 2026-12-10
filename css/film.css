@@ -771,3 +771,10 @@ body::before { content: ""; position: fixed; inset: -40px; background: #050608 v
 #pdfs:hover, #pdfs:focus-within { opacity: 1; }
 #pdfs[hidden] { display: none; }
 #pdfs a { font: 600 15px/1 var(--text, sans-serif); color: #e9eef2; text-decoration: none; padding: 7px 10px; border-radius: 6px; background: rgba(10, 12, 16, .6); border: 1px solid rgba(255, 255, 255, .18); }
+
+/* Runde 9 · Kiosk: alle Wörter auf der Fassadenjalousie in dunklem Rot */
+.surf.mat-shutter, .surf.mat-shutter .tl .ev .d, .surf.mat-shutter .tl .ev .t, .surf.mat-shutter .panel, .surf.mat-shutter .panel .item,
+.surf.mat-shutter .panel .item.factor, .surf.mat-shutter .panel.events .bl, .surf.mat-shutter .panel.events .bl:first-child,
+.surf.mat-shutter .panel.events .bl + .bl, .surf-kioskL .panel.events .bl:first-child, .surf-kioskR .panel.events .bl:first-child, .surf-kioskC .panel.events .bl:first-child {
+  color: #a01e16 !important; text-shadow: 0 1px 0 rgba(255,170,150,.22), 0 2px 0 rgba(0,0,0,.55) !important; }
+.surf.mat-shutter .tl .ev .dot, .surf.mat-shutter .tl .line { background: #a01e16 !important; box-shadow: none !important; }

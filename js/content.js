@@ -141,9 +141,8 @@ window.BEATIT = {
         /* Plakat im verglasten Rahmen (Fläche „poster“): Cover, Überschrift und 1.1 aufgedruckt */
         { type: "media", at: 0, media: "img_poster", frame: "poster", surface: "poster", box: [3, 26, 34, 68] },
         { type: "print", variant: "poster-title", surface: "poster", at: 0, box: [40, 25, 57, 20], text: "Warum dieser Song?" },
-        { type: "print", variant: "poster-text", surface: "poster", at: 0, until: 0, box: [40, 47, 57, 51], text: "Album Thriller (1982): laut Guinness World Records meistverkauftes Album der Welt · „Beat It“: Record of the Year 1984" },
         /* Backsteinwand rechts (Fläche „wall“): angeheftetes Blatt, Zettel mit dem persönlichen Satz */
-        { type: "print", variant: "poster-text", surface: "poster", at: 1, box: [36, 50, 62, 40], text: "Pop trifft Rock: sofort wiedererkennbar (Gong + Riff)\nerreicht Pop- und Rockpublikum" },
+        { type: "print", variant: "poster-text", surface: "poster", at: 1, box: [40, 47, 57, 51], text: "Pop trifft Rock: sofort wiedererkennbar (Gong + Riff)\nerreicht Pop- und Rockpublikum" },
         { type: "print", variant: "note", surface: "poster", at: 2, box: [74, 74, 24, 23], rot: -3, text: "[PERSÖNLICHER SATZ – formuliert Tomasz mit dem Lern-Coach]" }
       ]
     },
