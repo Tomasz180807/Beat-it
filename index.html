@@ -12,10 +12,40 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <title>Beat It · Hitanalyse</title>
+<link rel="preload" href="fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/film.css">
 </head>
 <body>
+<!-- Graffiti-Filter für die Kiosk-Rollläden (Stopp 2): raue Kanten, Overspray, ungleichmäßig aufgetragene Farbe – einmal gerendert, kein Dauer-Repaint -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Leichte Fassung: gilt, solange der Rollladen fährt (nur raue Kanten + leichter Nebel, praktisch gratis); danach die volle Fassung -->
+    <filter id="bi-spray-lite" x="-12%" y="-30%" width="124%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="5" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="e"/>
+      <feGaussianBlur in="e" stdDeviation="5" result="f"/>
+      <feMerge><feMergeNode in="f"/><feMergeNode in="e"/></feMerge>
+    </filter>
+    <filter id="bi-spray" x="-12%" y="-30%" width="124%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="5" result="wob"/>
+      <feDisplacementMap in="SourceGraphic" in2="wob" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="e1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="fine"/>
+      <feDisplacementMap in="e1" in2="fine" scale="1.5" xChannelSelector="G" yChannelSelector="B" result="edge"/>
+      <feGaussianBlur in="edge" stdDeviation="5" result="fog"/>
+      <feColorMatrix in="fog" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0" result="fog2"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="21" result="sp"/>
+      <feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -9.3" result="dots"/>
+      <feGaussianBlur in="edge" stdDeviation="12" result="wide"/>
+      <feComposite in="wide" in2="dots" operator="in" result="mist0"/>
+      <feColorMatrix in="mist0" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 3.2 0" result="mist"/>
+      <feMerge result="ink"><feMergeNode in="fog2"/><feMergeNode in="mist"/><feMergeNode in="edge"/></feMerge>
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.09" numOctaves="2" seed="2" result="sh0"/>
+      <feColorMatrix in="sh0" type="matrix" values="0.14 0 0 0 0.86  0.14 0 0 0 0.86  0.14 0 0 0 0.86  0 0 0 0 1" result="sh"/>
+      <feComposite in="ink" in2="sh" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
+    </filter>
+  </defs>
+</svg>
 <div id="stage" aria-live="polite">
   <div id="film" class="layer"></div>
   <div id="shade" class="layer"></div>

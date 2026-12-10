@@ -350,6 +350,9 @@
         case "leitfrage": n = V.el("div", "leitfrage", V.esc(C.meta.leitfrage)); break;
         case "chain": // einfacher Pfeil: Merkmale → häufiger Ohrwurm → Chart-Erfolg, beschriftet mit „Zusammenhang“
           n = V.el("div", "chain", b.steps.map(t => `<span class="c">${fmt(t)}</span>`).join('<span class="ar">→</span>') + (b.label ? `<div class="lab">${fmt(b.label)}</div>` : "")); break;
+        case "bignum": // Blickfang: große Zahl + kurze Zeilen darunter
+          n = V.el("div", "bignum", `<div class="num">${fmt(b.num)}</div>` + b.lines.map((t, k) => `<div class="ln l${k}">${fmt(t)}</div>`).join("")); break;
+        case "tvsource": n = V.el("div", "tvsource", fmt(b.text)); break; // Quelle klein in der TV-Ecke unten rechts
         case "media": n = slot(b); break;
         case "formline": n = refs.form = V.formline(); break;
         case "beatgrid": n = refs.beat = V.beatgrid(); n._b = b; break;
@@ -421,7 +424,7 @@
     if (forward && step.play) play(step.play); else cueAhead();
     if (forward) room.blocks.filter(b => b.type === "factor" && b.at === s).forEach((b, i) => collect(b.name, i));
     if (camera) frameNow(camera === "instant", fresh);
-    requestAnimationFrame(() => requestAnimationFrame(fitAll)); if (document.fonts) document.fonts.ready.then(fitAll);
+    requestAnimationFrame(() => requestAnimationFrame(fitAll)); if (document.fonts) { document.fonts.ready.then(fitAll); document.fonts.load('48px "BI Marker"').then(fitAll, () => {}); }
     location.replace("#" + st.r + "-" + s);
     hud(); sync();
   }
@@ -435,13 +438,13 @@
     const over = () => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2;
     if (el.clientHeight && over()) {
       all.forEach(e => { e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize); });
-      for (let f = 0.94; f > 0.45 && over(); f -= 0.06) all.forEach(e => { e.style.fontSize = (e.dataset.fs0 * f).toFixed(1) + "px"; });
+      for (let f = 0.94; f > 0.3 && over(); f -= 0.06) all.forEach(e => { e.style.fontSize = (e.dataset.fs0 * f).toFixed(1) + "px"; });
     }
     el.classList.remove("fit-measure");
   }
   function fitAll() {
     if (!scene) return;
-    scene.querySelectorAll(".surf .blk.on").forEach(el => { if (["panel", "task", "line", "print"].includes(el._type)) fitOne(el); });
+    scene.querySelectorAll(".surf .blk.on").forEach(el => { if (["panel", "task", "line", "print", "bignum"].includes(el._type)) fitOne(el); });
   }
   /* Sichtbarer Bereich des Schritts (in Wandpixeln) → Kamera rahmt ihn */
   // Räume mit fixed: true (Stopp 1, 2): Szene bleibt als Ganzes, kein Heranzoomen
@@ -470,7 +473,9 @@
   }
   /* Rollladen (Material „shutter“, Stopp 2): herunter, sobald der Stopp angekommen ist; hoch vor dem Verlassen rückwärts */
   const SHUT_MS = 900;
-  function shutters(down) { scene && scene.querySelectorAll(".surf.mat-shutter").forEach(e => e.classList.toggle("down", down)); }
+  function shutters(down) { // „settled“ (volle Graffiti-Filter) erst, wenn der Rollladen steht – während der Fahrt gilt die leichte Fassung (Ruckelfrei, auch auf dem iPad)
+    scene && scene.querySelectorAll(".surf.mat-shutter").forEach(e => { e.classList.toggle("down", down); e.classList.remove("settled"); clearTimeout(e._settle); if (down) e._settle = setTimeout(() => e.classList.add("settled"), 1050); });
+  }
   function prev() {
     if (st.busy) return;
     if (st.s === 0 && st.r > 0 && scene && scene.querySelector(".surf.mat-shutter.down")) { // erst hochfahren, dann zurück

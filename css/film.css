@@ -384,7 +384,7 @@ body.calibrating #hud { display: none; }
 .surf-poster .print.v-note { font-size: 34px; }
 
 /* ---- Stopp 2: bemalte Fassadenjalousie (mat-shutter): Schablonenschrift, Farbe auf geriffeltem Blech, abgeblättert ---- */
-.surf.mat-shutter { --paint: #efe3c4; --red: #c8352b;
+.surf.mat-shutter { --paint: #a01e16; --red: #a01e16;
   background:
     repeating-linear-gradient(180deg, rgba(255,255,255,.10) 0 2px, rgba(0,0,0,0) 2px 9px, rgba(0,0,0,.35) 9px 12px, rgba(0,0,0,0) 12px 15px), /* Lamellen */
     radial-gradient(ellipse 18% 30% at 12% 80%, rgba(120,70,30,.45), transparent 70%),                                                  /* Rost */
@@ -425,7 +425,7 @@ body.calibrating #hud { display: none; }
 /* =====================================================================
    06.12. · Stopp 2: geschlossener Kiosk – Rollladen aus Graphit-Blech fährt herunter (Klasse .down, 900 ms)
    ===================================================================== */
-.surf.mat-shutter { --paint: #ffffff; --hi: #ffe14a;
+.surf.mat-shutter { --paint: #a01e16; --hi: #a01e16;
   background:
     repeating-linear-gradient(180deg, rgba(255,255,255,.16) 0 1px, rgba(255,255,255,0) 1px 7px, rgba(0,0,0,.55) 7px 10px, rgba(0,0,0,0) 10px 13px), /* Rippen */
     linear-gradient(100deg, transparent 18%, rgba(190,210,230,.10) 26%, transparent 34%, transparent 62%, rgba(190,210,230,.07) 70%, transparent 78%), /* Lichtreflexe */
@@ -438,11 +438,11 @@ body.calibrating #hud { display: none; }
 .surf.mat-shutter .surflight { background: linear-gradient(180deg, rgba(255,210,140,.14), rgba(0,0,0,.25)); mix-blend-mode: soft-light; }
 /* Schrift: hochkontrastig (Weiß/Gelb), Sprüh-Schablone; keine abblätternde Maske mehr (Lesbarkeit aus 6 m) */
 .surf.mat-shutter .tl, .surf.mat-shutter .panel { -webkit-mask-image: none !important; mask-image: none !important; }
-.surf.mat-shutter .tl .line { background: var(--hi) !important; opacity: 1; box-shadow: 0 0 6px rgba(255,225,74,.5); }
-.surf.mat-shutter .tl .ev .dot { background: var(--hi); box-shadow: 0 0 8px rgba(255,225,74,.7); }
-.surf.mat-shutter .tl .ev .d { color: var(--hi); font-size: 42px; text-shadow: 0 0 3px rgba(255,225,74,.6), 0 2px 0 rgba(0,0,0,.6); }
-.surf.mat-shutter .tl .ev .t { color: var(--paint); font-size: 36px; text-shadow: 0 0 2px rgba(255,255,255,.5), 0 2px 0 rgba(0,0,0,.6); }
-.surf.mat-shutter .panel { color: var(--paint); font-size: 48px; text-shadow: 0 0 3px rgba(255,255,255,.55), 0 3px 0 rgba(0,0,0,.65); }
+.surf.mat-shutter .tl .line { background: var(--hi) !important; opacity: 1; box-shadow: none; }
+.surf.mat-shutter .tl .ev .dot { background: var(--hi); box-shadow: none; }
+.surf.mat-shutter .tl .ev .d { color: var(--hi); font-size: 42px; text-shadow: none; }
+.surf.mat-shutter .tl .ev .t { color: var(--paint); font-size: 36px; text-shadow: none; }
+.surf.mat-shutter .panel { color: var(--paint); font-size: 48px; text-shadow: none; }
 .surf.mat-shutter .panel .item.factor { color: var(--hi); }
 
 /* =====================================================================
@@ -684,7 +684,7 @@ body::before { content: ""; position: fixed; inset: -40px; background: #050608 v
    die HTML-Fläche legt NUR noch den Text darüber (kein Hintergrund, kein Titelbild, keine Klebestreifen, kein Glas)
    ===================================================================== */
 .surf.surf-poster.mat-poster { background: none !important; box-shadow: none !important; }
-.surf.surf-poster.mat-poster::before, .surf.surf-poster.mat-poster::after { content: none !important; display: none !important; }
+.surf.surf-poster.mat-poster::before { content: none !important; display: none !important; }
 .surf.surf-poster .surflight { display: none !important; }
 .surf.surf-poster .slot.f-poster .frame { box-shadow: 0 0 0 3px rgba(20,8,30,.6); border: 0; }
 
@@ -711,8 +711,6 @@ body::before { content: ""; position: fixed; inset: -40px; background: #050608 v
 .surf.mat-shutter .panel.events .item { margin: 0; text-align: center; font-family: Impact, "Haettenschweiler", "Arial Narrow", sans-serif; letter-spacing: .01em; }
 .surf.mat-shutter .panel.events .item:not(.on) { display: none; }
 .surf.mat-shutter .panel.events .bl { display: block; }
-.surf.mat-shutter .panel.events .bl:first-child { color: #ffe14a; font-size: 40px; line-height: 1.02; text-shadow: 0 2px 0 rgba(0,0,0,.7); }
-.surf.mat-shutter .panel.events .bl + .bl { color: #fff; font-size: 30px; line-height: 1.08; text-shadow: 0 2px 0 rgba(0,0,0,.7); }
 .surf-kioskL .panel.events .bl:first-child, .surf-kioskR .panel.events .bl:first-child { font-size: 44px; }
 .surf-kioskC .panel.events .bl:first-child { font-size: 38px; }
 /* Neon-Reflexion am Boden rechts vor dem Kiosk (im Foto) nach dem Clip sanft abdunkeln – Originalbild bleibt unverändert */
@@ -751,7 +749,7 @@ body::before { content: ""; position: fixed; inset: -40px; background: #050608 v
 
 /* ---------- Finale Runde 7 ---------- */
 /* Plakat: Antwort in zwei kurzen Zeilen (Zeilenumbruch aus content.js) */
-.surf-poster .print.v-poster-text p { white-space: pre; font-stretch: condensed; letter-spacing: -.01em; } /* je Gedanke genau eine Zeile; Auto-Fit verkleinert bei Bedarf */
+/* (Zeilenumbruch der Plakattexte: siehe Korrektur 8 am Dateiende) */
 /* Ausschnitt startet nicht (nach 2 s + einmal neu laden): großes „▶ Tippen zum Starten“ direkt auf der Spielfläche */
 .slot .tapstart { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; text-align: center;
   font: 700 64px/1.1 var(--text, sans-serif); color: #0b0d12; background: rgba(255, 200, 87, .94); border: 0; border-radius: inherit;
@@ -772,9 +770,85 @@ body::before { content: ""; position: fixed; inset: -40px; background: #050608 v
 #pdfs[hidden] { display: none; }
 #pdfs a { font: 600 15px/1 var(--text, sans-serif); color: #e9eef2; text-decoration: none; padding: 7px 10px; border-radius: 6px; background: rgba(10, 12, 16, .6); border: 1px solid rgba(255, 255, 255, .18); }
 
-/* Runde 9 · Kiosk: alle Wörter auf der Fassadenjalousie in dunklem Rot */
-.surf.mat-shutter, .surf.mat-shutter .tl .ev .d, .surf.mat-shutter .tl .ev .t, .surf.mat-shutter .panel, .surf.mat-shutter .panel .item,
-.surf.mat-shutter .panel .item.factor, .surf.mat-shutter .panel.events .bl, .surf.mat-shutter .panel.events .bl:first-child,
-.surf.mat-shutter .panel.events .bl + .bl, .surf-kioskL .panel.events .bl:first-child, .surf-kioskR .panel.events .bl:first-child, .surf-kioskC .panel.events .bl:first-child {
-  color: #a01e16 !important; text-shadow: 0 1px 0 rgba(255,170,150,.22), 0 2px 0 rgba(0,0,0,.55) !important; }
-.surf.mat-shutter .tl .ev .dot, .surf.mat-shutter .tl .line { background: #a01e16 !important; box-shadow: none !important; }
+/* =====================================================================
+   Korrektur 8 · Stopp 1: Plakattext wirkt AUFGEDRUCKT (Neon-/Chrom-Verlauf aus der Plakatpalette, Halbtonraster, Papierkorn,
+   Farbverschiebung, Alterungsspuren des Plakats darüber). Alles innerhalb der Plakatfläche (Auto-Fit, Boxen mit Innenrand).
+   ===================================================================== */
+.surf.surf-poster.mat-poster {
+  --mis: drop-shadow(-2px 1px 0 rgba(46,230,214,.5)) drop-shadow(2px -1px 0 rgba(255,46,136,.5));      /* Misregistration: zwei Farbplatten leicht versetzt */
+  --ht: radial-gradient(circle at 50% 50%, rgba(28,0,56,.30) 0 1.3px, transparent 1.9px);                    /* Halbtonraster */
+}
+.surf.surf-poster.mat-poster .print.v-poster-title, .surf.surf-poster.mat-poster .print.v-poster-text { mix-blend-mode: normal; text-shadow: none; filter: var(--mis) blur(.25px); }
+.surf.surf-poster.mat-poster .print.v-poster-title p, .surf.surf-poster.mat-poster .print.v-poster-text p {
+  color: #ffd23f; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-size: 5px 5px, 180px 180px, 100% 100%; background-blend-mode: multiply, overlay, normal; }
+.surf.surf-poster.mat-poster .print.v-poster-title p {                                                   /* Chrom-Verlauf Türkis → Violett, dünne helle Kontur */
+  background-image: var(--ht), var(--grain), linear-gradient(180deg, #86d9d0 0%, #59bfb6 55%, #4da59f 100%);
+  -webkit-text-stroke: 1px rgba(184,239,233,.55); }
+.surf.surf-poster.mat-poster .print.v-poster-text p {                                                    /* Neongelb → Orange → Magenta, dünne helle Kontur */
+  background-image: var(--ht), var(--grain), linear-gradient(180deg, #d6b07a 0%, #c79f69 55%, #bf9660 100%);
+  -webkit-text-stroke: .6px rgba(230,201,153,.5); white-space: pre-line; letter-spacing: -.005em; font-weight: 700; }
+.surf.surf-poster.mat-poster .print.v-poster-text { --mis: drop-shadow(-1px .5px 0 rgba(46,230,214,.45)) drop-shadow(1px -.5px 0 rgba(255,46,136,.4)); }
+@keyframes ink8 { from { opacity: 0; filter: var(--mis) blur(6px); } to { opacity: 1; filter: var(--mis) blur(.25px); } }
+.surf.surf-poster.mat-poster .print.v-poster-title.on, .surf.surf-poster.mat-poster .print.v-poster-text.on { animation: ink8 1.1s ease-out both; }
+/* Alterung: Regenschlieren, Knicke und Flecken des Plakats (aus rest_01 entzerrt, design/tools/plakat_druckmaske.py) laufen über Plakat UND Schrift */
+.surf.surf-poster.mat-poster::after { content: "" !important; display: block !important; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: url("../img/poster_wear.png") 0 0 / 100% 100% no-repeat !important; mix-blend-mode: normal !important; opacity: .95; }
+
+/* =====================================================================
+   Korrektur 8 · Stopp 2: Stichpunkte wie GRAFFITI auf dem Rollladen (Permanent Marker lokal, SVG-Filter #bi-spray in index.html:
+   raue Kanten, Overspray, ungleichmäßige Farbe; Pinselstriche als Maske; Farbläufer; Lamellen zeichnen sich durch die Farbe).
+   Der Filter wird einmal pro Zeilengruppe gerendert (statisch, keine Animation darauf) – beim Hochfahren gleitet nur die fertige Ebene.
+   ===================================================================== */
+@font-face { font-family: "BI Marker"; font-display: block;
+  src: url("../fonts/permanent-marker-latin-400-normal.woff2") format("woff2"), url("../fonts/permanent-marker-latin-400-normal.woff") format("woff"); }
+.surf.mat-shutter .panel.events {
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .06' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.2 0 0 0 .36'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23b)'/%3E%3C/svg%3E");
+  /* Lamellen: die Rillen des Blechs (Periode 9 px wie die Rippen des Rollladens) schimmern durch die Farbe */
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 6px, rgba(0,0,0,.38) 6px 7px, rgba(0,0,0,.72) 7px 9px) !important;
+          mask-image: repeating-linear-gradient(180deg, #000 0 6px, rgba(0,0,0,.38) 6px 7px, rgba(0,0,0,.72) 7px 9px) !important;
+  gap: 12px; }
+.surf.mat-shutter .panel.events .item {
+  font-family: "BI Marker", "Segoe Print", "Comic Sans MS", Impact, sans-serif; font-weight: 400; letter-spacing: -.01em; text-transform: none;
+  filter: url(#bi-spray-lite);
+  -webkit-mask-image: var(--brush); mask-image: var(--brush); -webkit-mask-size: 300px 300px; mask-size: 300px 300px; }
+.surf.mat-shutter .panel.events .bl { position: relative; text-shadow: none; color: var(--paint);
+  /* Lesbarkeit: dunkles Rot (#a01e16) allein hat auf Anthrazit kaum Kontrast → schmaler heller Rand (Farbe sitzt als Pinselkante auf dem Blech) */
+  paint-order: stroke fill; -webkit-text-stroke: 4px #eee3cc; }
+.surf.mat-shutter .panel.events .bl:first-child { font-size: 40px; line-height: 1.05; transform: rotate(-2.6deg) translateX(-2px); }       /* Gelb */
+.surf.mat-shutter .panel.events .bl + .bl { font-size: 31px; line-height: 1.1; transform: rotate(1.4deg) translateX(2px); }                /* Weiß */
+.surf-kioskL .panel.events .bl:first-child, .surf-kioskR .panel.events .bl:first-child { font-size: 42px; }
+.surf-kioskC .panel.events .bl:first-child { font-size: 37px; }
+.surf.mat-shutter .panel.events .item:nth-of-type(2) .bl:first-child { transform: rotate(1.9deg) translateX(2px); }                      /* Neonpink */
+.surf.mat-shutter .panel.events .item:nth-of-type(2) .bl + .bl { transform: rotate(-1.2deg) translateX(-2px); }
+.surf.mat-shutter .panel.events .item:nth-of-type(3) .bl:first-child { transform: rotate(-1.4deg) translateX(1px); }
+/* Farbläufer (Drips) unter einzelnen Buchstaben der Datumszeile – Farbe = Schriftfarbe */
+.surf.mat-shutter .panel.events .bl:first-child::after { content: ""; position: absolute; left: 0; right: 0; top: 84%; height: 2.4em; pointer-events: none;
+  --x1: 14%; --x2: 71%; --l1: 1.1em; --l2: .65em;
+  background:
+    linear-gradient(currentColor, currentColor) var(--x1) 0 / .12em var(--l1) no-repeat,
+    radial-gradient(circle at var(--x1) var(--l1), currentColor 0 .1em, transparent .115em),
+    linear-gradient(currentColor, currentColor) var(--x2) 0 / .09em var(--l2) no-repeat,
+    radial-gradient(circle at var(--x2) var(--l2), currentColor 0 .085em, transparent .1em); }
+.surf.mat-shutter .panel.events .item:nth-of-type(2) .bl:first-child::after { --x1: 38%; --x2: 88%; --l1: .7em; --l2: 1.2em; }
+.surf.mat-shutter .panel.events .item:nth-of-type(3) .bl:first-child::after { --x1: 22%; --x2: 56%; --l1: 1.1em; --l2: .45em; }
+.surf.mat-shutter.surf-kioskL .panel.events .bl:first-child::after { --x1: 47%; --x2: 71%; --l1: .75em; --l2: .45em; }
+.surf.mat-shutter.surf-kioskR .panel.events .bl:first-child::after { --x1: 46%; --x2: 80%; --l1: 1em; --l2: .6em; }
+/* Auf der Jalousie ruhen Panel-Ebene (Text) und Rollladen gemeinsam: Ebene vorab rastern, damit beim Hochfahren nichts neu berechnet wird */
+.surf.mat-shutter[class*="surf-kiosk"] > .blk { will-change: translate; }
+.surf.mat-shutter.down.settled .panel.events .item { filter: url(#bi-spray); }   /* volle Fassung erst, wenn der Rollladen steht */
+.surf.mat-shutter.surf-kioskL .panel.events .bl:first-child::after { display: none; }   /* schmales Fenster: keine Läufer über den Ziffern */
+.surf.surf-poster.mat-poster .print.v-poster-title p { white-space: nowrap; }                         /* Titel nie umbrechen: Auto-Fit verkleinert (auch mit anderer Ersatzschrift, z. B. iPad) */
+
+
+/* ===== Runde 10 · Hit-Labor: Kernstichpunkte, große Zahl, Quellen-Ecke ===== */
+.surf.surf-lab .panel.kern { overflow: visible; }
+.surf.surf-lab .panel.kern .bl { display: block; font-size: 58px; line-height: 1.25; margin: .18em 0; }
+.surf.surf-lab .panel.kern .bl:first-child { color: #ffc857; text-shadow: 0 0 6px rgba(255,200,87,.4); }
+.surf.surf-lab .panel.small.kern .bl { font-size: 38px; }
+.surf.surf-lab .bignum { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding-top: 3%; text-align: center; color: #d9fff9; }
+.surf.surf-lab .bignum .num { font: 700 150px/1.1 var(--display); color: #ffc857; text-shadow: 0 0 14px rgba(255,200,87,.55); white-space: nowrap; }
+.surf.surf-lab .bignum .ln { font: 500 52px/1.2 var(--text); margin-top: .35em; }
+.surf.surf-lab .bignum .ln.l1 { font-size: 34px; opacity: .8; }
+.surf.surf-lab .line.notproof { font: 700 60px/1.1 var(--text); color: #ffc857; text-align: center; text-shadow: none; display: flex; justify-content: center; }
+.surf.surf-lab .tvsource { position: absolute; right: 6.5%; bottom: 8.5%; left: auto; top: auto; width: auto; max-width: 60%; font: 500 26px/1.2 var(--text); color: rgba(255,255,255,.7); text-shadow: none; text-align: right; z-index: 5; }

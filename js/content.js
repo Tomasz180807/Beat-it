@@ -133,14 +133,15 @@ window.BEATIT = {
       id: "plakat", title: "Die Plakatwand", place: "Warum dieser Song?", bg: "gasse", tint: "brick", budget: 60, fixed: true, rainGround: false,
       figure: { x: 9, side: "left", size: "m" },
       steps: [
-        { id: "1.1", label: "Plakat: Erfolg in Zahlen", note: `• Thriller 1982, laut Guinness meistverkauftes Album der Welt\n• USA: 34-fach Platin – dort nur ein Best-of der Eagles knapp davor\n• → bewusst genau gesagt, „aller Zeiten“ stimmt nur weltweit laut Guinness\n• „Beat It“ 1984 als Record of the Year ausgezeichnet (Details im Kiosk)\nBEGRIFF Platin = Auszeichnung für eine bestimmte Zahl verkaufter Einheiten; „34-fach“ = 34-mal diese Menge.` },
+        { id: "1.1", label: "Plakat: Erfolg in Zahlen", note: `HINWEIS: Thriller-Zahlen mündlich nennen, nicht auf der Folie – sie stehen nicht mehr auf dem Plakat.
+• Thriller 1982, laut Guinness meistverkauftes Album der Welt\n• USA: 34-fach Platin – dort nur ein Best-of der Eagles knapp davor\n• → bewusst genau gesagt, „aller Zeiten“ stimmt nur weltweit laut Guinness\n• „Beat It“ 1984 als Record of the Year ausgezeichnet (Details im Kiosk)\nBEGRIFF Platin = Auszeichnung für eine bestimmte Zahl verkaufter Einheiten; „34-fach“ = 34-mal diese Menge.` },
         { id: "1.2", label: "Warum gerade dieser Song?", note: `• Bis heute weltbekannt\n• Genre-Grenzgänger: Popstar + Hardrock-Gitarre\n• Musik, Video, Image, Vermarktung → jedes Kriterium aus dem Unterricht an einem Beispiel` },
         { id: "1.3", label: "Persönlicher Satz", note: `• [PERSÖNLICHER SATZ – formuliert Tomasz mit dem Lern-Coach]\n• Zeitansatz: ca. 15-20 gesprochene Wörter (≈ 8 s)\n➜ ÜBERLEITUNG: Um zu verstehen, warum der Song 1983 so eingeschlagen hat, gehen wir zurück in diese Zeit – zum Zeitungskiosk.` }
       ],
       blocks: [
         /* Plakat im verglasten Rahmen (Fläche „poster“): Cover, Überschrift und 1.1 aufgedruckt */
         { type: "media", at: 0, media: "img_poster", frame: "poster", surface: "poster", box: [3, 26, 34, 68] },
-        { type: "print", variant: "poster-title", surface: "poster", at: 0, box: [40, 25, 57, 20], text: "Warum dieser Song?" },
+        { type: "print", variant: "poster-title", surface: "poster", at: 0, box: [40, 24, 56, 20], text: "Warum dieser Song?" },
         /* Backsteinwand rechts (Fläche „wall“): angeheftetes Blatt, Zettel mit dem persönlichen Satz */
         { type: "print", variant: "poster-text", surface: "poster", at: 1, box: [40, 47, 57, 51], text: "Pop trifft Rock: sofort wiedererkennbar (Gong + Riff)\nerreicht Pop- und Rockpublikum" },
         { type: "print", variant: "note", surface: "poster", at: 2, box: [74, 74, 24, 23], rot: -3, text: "[PERSÖNLICHER SATZ – formuliert Tomasz mit dem Lern-Coach]" }
@@ -317,18 +318,21 @@ BEGRIFF Intervall = der Abstand zwischen zwei Tönen.` },
       blocks: [
         /* Projektion auf der dunklen Rückwand (Fläche „lab“) */
         { type: "task", at: 0, until: 0, surface: "lab", box: [6, 8, 88, 70], text: "Schätzt: Welcher Faktor war für „Beat It“ am wichtigsten? Finger hoch: 1 Melodie · 2 Riff/Sound · 3 Video · 4 Image · 5 Timing" },
-        { type: "panel", at: 1, until: 1, surface: "lab", box: [4, 10, 92, 80], items: [
-          { at: 1, text: "Keine Studie hat „Beat It“ untersucht · Forschung zeigt Muster · Anwendung auf den Song = begründete Deutung" }
+        { type: "panel", at: 1, until: 1, surface: "lab", bullets: true, cls: "kern", box: [6, 14, 88, 62], items: [
+          { at: 1, text: "Keine Studie zu „Beat It“ · Forschung = Muster · Song = Deutung" }
         ] },
-        { type: "chain", at: 2, until: 2, surface: "lab", box: [4, 22, 92, 50], steps: ["Merkmale", "häufiger Ohrwurm", "Chart-Erfolg"], label: "Zusammenhang" }, // Folie ohne Fließtext; Studie in den Notizen (5.3)
-        { type: "panel", at: 3, until: 4, surface: "lab", cls: "fit", box: [4, 4, 92, 70], title: "Forschung", items: [
-          { at: 3, until: 3, text: "Billboard-Charts 1958–2012: jede zusätzliche Refrain-Wiederholung erhöhte die Chance auf Platz 1 um rund 14,5 % (Nunes et al., 2015)" },
-          { at: 4, until: 4, text: "Fast 27.000 Hot-100-Songs: Wer zu ähnlich klingt, hat schlechtere Chancen – ein gewisses Maß an Andersartigkeit hilft (Askin & Mauskapf, 2017)" }
-        ] },
+        { type: "chain", at: 2, until: 2, surface: "lab", box: [4, 16, 92, 44], steps: ["Merkmale", "häufiger Ohrwurm", "Chart-Erfolg"], label: "Zusammenhang" }, // Folie ohne Fließtext; Studie in den Notizen (5.3)
+        { type: "line", at: 2, until: 2, surface: "lab", cls: "notproof", box: [4, 62, 92, 14], text: "≠ Beweis" },
+        { type: "tvsource", at: 2, until: 2, surface: "lab", text: "Jakubowski et al. 2017" },
+        { type: "bignum", at: 3, until: 3, surface: "lab", box: [6, 8, 88, 76], num: "+14,5 %", lines: ["Chance auf Platz 1 pro zusätzlicher Refrain-Wiederholung", "Billboard 1958–2012"] },
+        { type: "tvsource", at: 3, until: 3, surface: "lab", text: "Nunes et al. 2015" },
+        { type: "bignum", at: 4, until: 4, surface: "lab", box: [6, 8, 88, 76], num: "27.000 Songs", lines: ["Zu ähnlich = schlechtere Chancen", "ein bisschen anders hilft"] },
+        { type: "tvsource", at: 4, until: 4, surface: "lab", text: "Askin & Mauskapf 2017" },
         { type: "radar", at: 5, growAt: 5, surface: "lab", box: [0, 0, 62, 100] },
-        { type: "panel", at: 5, surface: "lab", box: [63, 6, 37, 92], cls: "small", items: [
-          { at: 5, text: "Meine Einschätzung (1–5), keine Forschung · stärkste Werte: Signature, Wiederholung, Image, Marketing, Zeitgeist" }
+        { type: "panel", at: 5, surface: "lab", bullets: true, box: [63, 6, 37, 80], cls: "small kern", items: [
+          { at: 5, text: "Meine Einschätzung (1–5) · keine Forschung · Top: Signature, Wiederholung, Image, Marketing, Zeitgeist" }
         ] },
+        { type: "tvsource", at: 5, surface: "lab", text: "eigene Einschätzung" },
         { type: "factor", at: 5, name: "Balance aus Vertrautem und Neuem" }
       ]
     },
